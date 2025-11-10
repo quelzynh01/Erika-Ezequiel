@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Érika & Ezequiel — Casamento</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  body{
+    background:#f7f7f5;
+    font-family: Inter, sans-serif;
+    color:#1f2937;
+  }
+
+  /* ✅ Fundo da primeira section */
+  .convite-bg{
+    background-image: url("fundo-casamento.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center top;
+    border-radius: 30px;
+    padding: 50px 20px;
+  }
+
+
+  .script-title{font-family:"Great Vibes", cursive;}
+  .serif{font-family:"Playfair Display", serif;}
+  .badge{font-size:.75rem;padding:.15rem .5rem;border-radius:999px}
+  .modal-backdrop{background:rgba(0,0,0,.45)}
+</style>
+</head>
+
+<body>
+
+<main class="max-w-3xl mx-auto px-4 py-10">
+
+  <!-- ✅ CONVITE PRINCIPAL COM FUNDO -->
+  <section class="convite-bg text-center shadow border">
+
+    <p class="text-sm italic text-slate-600 leading-relaxed">
+      “Peça ao Senhor, ao seu Deus, um sinal milagroso, seja das maiores profundezas,<br>
+      seja das alturas mais elevadas.”<br>
+      <span class="font-semibold">Isaías 7:11-12</span>
+    </p>
+
+    <p class="mt-6 text-sm uppercase tracking-wide text-slate-600">
+      Com a bênção de Deus e de nossos pais
+    </p><br>
+
+    <h1 class="script-title text-5xl md:text-6xl mt-1">Érika & Ezequiel</h1>
+
+    <p class="mt-3 text-sm uppercase tracking-wide text-slate-600">
+      Convidam você para a festa de seu casamento:
+    </p>
+
+    <div class="flex flex-col md:flex-row items-center justify-center gap-3 mt-4">
+      <div class="border border-slate-400 px-4 py-2 rounded-lg text-slate-700 serif text-lg">
+        11 . JANEIRO . 2026
+      </div>
+      <div class="border border-slate-400 px-4 py-2 rounded-lg text-slate-700 serif text-lg">
+        ÀS 13:00
+      </div>
+    </div>
+
+    <p class="mt-6 font-semibold tracking-wide">ENDEREÇO</p>
+    <p class="text-sm text-slate-700">
+      Rua Dom Pedro I, 1009 — Vila Nova — Cubatão
+    </p>
+
+    <div class="mt-2">
+      <a href="https://www.google.com/maps/search/?api=1&query=Rua+Dom+Pedro+I,+1009,+Vila+Nova,+Cubat%C3%A3o"
+        target="_blank"
+        class="underline text-sky-600 hover:text-sky-700 text-sm">
+        👉 Como chegar no local
+      </a>
+    </div>
+
+    <!-- ✅ CONTAGEM REGRESSIVA -->
+    <div class="mt-6">
+      <h2 class="text-lg font-semibold">⏳ Falta pouco!</h2>
+      <div id="countdown" class="text-2xl font-bold text-sky-600">calculando...</div>
+    </div>
+
+    <!-- BOTÕES -->
+    <div class="mt-6 flex flex-col md:flex-row gap-3 justify-center">
+      <a href="https://wa.me/5513996467411?text=Olá,+confirmo+minha+presença+no+casamento!"
+        target="_blank"
+        class="bg-emerald-500 text-white px-4 py-2 rounded-xl font-semibold shadow hover:bg-emerald-600">
+        ✅ Confirmar Presença
+      </a>
+
+      <button id="showGiftsBtn"
+        class="bg-sky-500 text-white px-4 py-2 rounded-xl font-semibold shadow hover:bg-sky-600">
+        🎁 Lista de Presentes
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ✅ LISTA DE PRESENTES (APARECE AO CLICAR) -->
+  <section id="giftSection" class="hidden mt-10 bg-white p-8 rounded-3xl shadow border">
+    <h2 class="text-3xl script-title text-center">Lista de Presentes</h2>
+
+    <div id="notice" class="mt-4 hidden bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-center">
+      Obrigado! Abrimos o WhatsApp para confirmar 💙
+    </div>
+
+    <div class="mt-6 grid gap-4" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))" id="giftGrid"></div>
+
+    <div class="mt-6 text-center">
+      <input id="newGift" class="border rounded-xl px-3 py-2" placeholder="Adicionar presente">
+      <button id="addGiftBtn" class="bg-sky-500 text-white px-3 py-2 rounded-xl">Adicionar</button>
+    </div>
+
+    <div id="adminBar" class="hidden mt-4 text-center text-slate-600 text-sm">
+      ✅ Modo administrador ativado — você pode editar, excluir e liberar reservas.
+    </div>
+
+    <div class="mt-3 text-center">
+      <button id="adminToggle" class="underline text-slate-500 hover:text-slate-700 text-sm">
+        Sou o Ezequiel (admin)
+      </button>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ✅ MODAL -->
+<div id="modal" class="fixed inset-0 hidden items-center justify-center modal-backdrop p-4">
+  <div class="bg-white p-6 rounded-xl max-w-md w-full">
+    <h3 class="text-xl font-semibold">Confirmar presente</h3>
+    <p id="modalGift" class="text-sm text-slate-600"></p>
+
+    <label class="mt-4 block text-sm font-medium">Seu nome</label>
+    <input id="guestName" class="w-full border rounded-xl px-3 py-2">
+
+    <div class="mt-4 flex items-center gap-2 text-sm text-slate-600">
+      <div id="confirmBox" style="width:18px;height:18px;border:2px solid #ccc;border-radius:4px;display:flex;align-items:center;justify-content:center;">
+        <svg id="confirmTick" class="hidden" width="16" height="16" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      Eu confirmo que vou presentear com este item.
+    </div>
+
+    <div class="mt-6 flex justify-end gap-2">
+      <button id="cancelBtn" class="border px-4 py-2 rounded-xl">Cancelar</button>
+      <button id="confirmBtn" class="bg-sky-500 text-white px-4 py-2 rounded-xl" disabled>Confirmar no WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "5513996467411";
+const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxe2q0Pnv7acicI_9noSZ6xTffPhXVbGeYWFPcokbbgQlHvl8WNTG-gk9NDlSHXrns/exec";
+let gifts = [], activeGift = null, isAdmin = false;
+
+/* JSONP */
+function jsonp(url, params = {}) {
+  return new Promise((resolve, reject) => {
+    const cb = "cb_" + Math.random().toString(36).slice(2);
+    params.callback = cb;
+    const qs = Object.entries(params).map(([k,v])=>`${k}=${encodeURIComponent(v)}`).join("&");
+    const s = document.createElement("script");
+    s.src = url + "?" + qs;
+    window[cb] = (data)=>{ resolve(data); delete window[cb]; s.remove(); };
+    s.onerror = reject;
+    document.body.appendChild(s);
+  });
+}
+
+/* ✅ CONTAGEM REGRESSIVA */
+const weddingDate = new Date("2026-01-11T13:00:00-03:00");
+function updateCountdown(){
+  const now = new Date();
+  const diff = weddingDate - now;
+  const el = document.getElementById("countdown");
+
+  if(diff <= 0){
+    el.textContent = "🎉 Hoje é o grande dia!!!";
+    return;
+  }
+
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff / 3600000) % 24);
+  const m = Math.floor((diff / 60000) % 60);
+  const s = Math.floor((diff / 1000) % 60);
+
+  el.textContent = `${d} dias, ${h}h ${m}m ${s}s`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ✅ MOSTRAR LISTA DE PRESENTES */
+document.getElementById("showGiftsBtn").addEventListener("click", ()=>{
+  document.getElementById("giftSection").classList.remove("hidden");
+  loadGifts();
+});
+
+/* ELEMENTOS */
+const giftGrid = document.getElementById("giftGrid");
+const modal = document.getElementById("modal");
+const modalGift = document.getElementById("modalGift");
+const guestNameInput = document.getElementById("guestName");
+const confirmBtn = document.getElementById("confirmBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const notice = document.getElementById("notice");
+const confirmBox = document.getElementById("confirmBox");
+const confirmTick = document.getElementById("confirmTick");
+const adminToggle = document.getElementById("adminToggle");
+const adminBar = document.getElementById("adminBar");
+
+/* ✅ ADMIN */
+adminToggle.addEventListener("click", ()=>{
+  const pin = prompt("Senha admin:");
+  if(pin === "1010"){
+    isAdmin = true;
+    adminBar.classList.remove("hidden");
+    loadGifts();
+  }
+});
+
+/* ✅ CARREGAR LISTA */
+function loadGifts(){
+  giftGrid.innerHTML = "Carregando...";
+  jsonp(GAS_ENDPOINT, {action:"list"}).then(data=>{
+    gifts = Array.isArray(data) ? data.filter(x=>x.active===1) : [];
+    render();
+  });
+}
+
+/* ✅ EXIBIR PRESENTES */
+function render(){
+  giftGrid.innerHTML = "";
+  if(gifts.length === 0){
+    giftGrid.innerHTML = "<div class='text-center text-slate-500'>Nenhum presente cadastrado.</div>";
+    return;
+  }
+
+  gifts.forEach(item=>{
+    const reserved = Boolean(item.guestName);
+    const card = document.createElement("div");
+    card.className = "border rounded-2xl bg-white p-4";
+
+    card.innerHTML = `
+      <div class="font-semibold">${item.giftName}</div>
+      <div class="text-xs mt-1">
+        ${reserved ? `<span class="badge bg-emerald-100 text-emerald-700">Reservado</span> por ${item.guestName}`
+                    : `<span class="badge bg-sky-100 text-sky-700">Disponível</span>`}
+      </div>
+      <div class="mt-3 flex flex-wrap gap-2">
+        ${!reserved ? `<button class="bg-sky-500 text-white px-3 py-1 rounded-xl want">PRESENTEAR</button>` : ""}
+        ${isAdmin ? `
+          <button class="border px-2 py-1 rounded text-xs edit">Editar</button>
+          <button class="border px-2 py-1 rounded text-xs del">Excluir</button>
+          ${reserved ? `<button class="border px-2 py-1 rounded text-xs free">Liberar</button>` : ""}
+        ` : ""}
+      </div>
+    `;
+
+    if(!reserved){
+      card.querySelector(".want")?.addEventListener("click", ()=> openModal(item.giftId,item.giftName));
+    }
+
+    if(isAdmin){
+      card.querySelector(".edit").addEventListener("click", ()=>{
+        const newName = prompt("Novo nome:", item.giftName);
+        if(newName) adminAction("edit", item.giftId, {newName});
+      });
+      card.querySelector(".del").addEventListener("click", ()=>{
+        if(confirm("Excluir este presente?")) adminAction("delete", item.giftId);
+      });
+      if(reserved){
+        card.querySelector(".free").addEventListener("click", ()=>{
+          adminAction("unreserve", item.giftId);
+        });
+      }
+    }
+
+    giftGrid.appendChild(card);
+  });
+}
+
+function adminAction(action, id, extra={}){
+  jsonp(GAS_ENDPOINT, {action, giftId:id, ...extra}).then(()=> loadGifts());
+}
+
+/* ✅ MODAL */
+function openModal(id,name){
+  activeGift = {id,name};
+  guestNameInput.value="";
+  confirmTick.classList.add("hidden");
+  confirmBtn.disabled = true;
+  modalGift.textContent = name;
+  modal.classList.remove("hidden");
+}
+
+cancelBtn.addEventListener("click", ()=> modal.classList.add("hidden"));
+guestNameInput.addEventListener("input", ()=>{
+  confirmBtn.disabled = guestNameInput.value.trim().length < 2 || confirmTick.classList.contains("hidden");
+});
+confirmBox.addEventListener("click", ()=>{
+  confirmTick.classList.toggle("hidden");
+  confirmBtn.disabled = guestNameInput.value.trim().length < 2 || confirmTick.classList.contains("hidden");
+});
+confirmBtn.addEventListener("click", ()=>{
+  const nome = guestNameInput.value.trim();
+  if(nome.length < 2) return;
+  jsonp(GAS_ENDPOINT, {action:"reserve", giftId:activeGift.id, guestName:nome}).then(()=>{
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Olá, sou ${nome} e vou presentear com: ${activeGift.name}.`)}`,"_blank");
+    modal.classList.add("hidden");
+    loadGifts();
+    notice.classList.remove("hidden");
+    setTimeout(()=> notice.classList.add("hidden"),4000);
+  });
+});
+
+/* ✅ ADICIONAR PRESENTE */
+document.getElementById("addGiftBtn").addEventListener("click", ()=>{
+  const name = document.getElementById("newGift").value.trim();
+  if(!name) return;
+  jsonp(GAS_ENDPOINT, {action:"add", giftName:name}).then(()=>{
+    document.getElementById("newGift").value="";
+    loadGifts();
+  });
+});
+</script>
+
+</body>
+</html>
