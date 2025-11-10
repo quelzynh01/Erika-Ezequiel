@@ -16,7 +16,7 @@
     color:#1f2937;
   }
 
-  /* ✅ Fundo da primeira section */
+  /* ✅ Fundo apenas na primeira section */
   .convite-bg{
     background-image: url("fundo-casamento.png");
     background-repeat: no-repeat;
@@ -26,6 +26,7 @@
     padding: 50px 20px;
   }
 
+  
 
   .script-title{font-family:"Great Vibes", cursive;}
   .serif{font-family:"Playfair Display", serif;}
@@ -38,9 +39,8 @@
 
 <main class="max-w-3xl mx-auto px-4 py-10">
 
-  <!-- ✅ CONVITE PRINCIPAL COM FUNDO -->
-  <section class="convite-bg text-center shadow border">
-
+  <!-- ✅ CONVITE COM FUNDO -->
+  <section id="conviteSection" class="convite-bg text-center shadow border">
     <p class="text-sm italic text-slate-600 leading-relaxed">
       “Peça ao Senhor, ao seu Deus, um sinal milagroso, seja das maiores profundezas,<br>
       seja das alturas mais elevadas.”<br>
@@ -49,7 +49,7 @@
 
     <p class="mt-6 text-sm uppercase tracking-wide text-slate-600">
       Com a bênção de Deus e de nossos pais
-    </p><br>
+    </p>
 
     <h1 class="script-title text-5xl md:text-6xl mt-1">Érika & Ezequiel</h1>
 
@@ -101,9 +101,16 @@
   </section>
 
 
-  <!-- ✅ LISTA DE PRESENTES (APARECE AO CLICAR) -->
+  <!-- ✅ LISTA DE PRESENTES -->
   <section id="giftSection" class="hidden mt-10 bg-white p-8 rounded-3xl shadow border">
     <h2 class="text-3xl script-title text-center">Lista de Presentes</h2>
+
+    <!-- ✅ BOTÃO VOLTAR -->
+    <div class="text-center mt-2">
+      <button id="voltarBtn" class="underline text-slate-600 hover:text-slate-800 text-sm">
+        ⬅ Voltar ao convite
+      </button>
+    </div>
 
     <div id="notice" class="mt-4 hidden bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-xl text-center">
       Obrigado! Abrimos o WhatsApp para confirmar 💙
@@ -154,11 +161,11 @@
 </div>
 
 <script>
-const WHATSAPP_NUMBER = "5513996467411";
+const WHATSAPP_NUMBER = "5513988674318";
 const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxe2q0Pnv7acicI_9noSZ6xTffPhXVbGeYWFPcokbbgQlHvl8WNTG-gk9NDlSHXrns/exec";
 let gifts = [], activeGift = null, isAdmin = false;
 
-/* JSONP */
+/* ✅ JSONP */
 function jsonp(url, params = {}) {
   return new Promise((resolve, reject) => {
     const cb = "cb_" + Math.random().toString(36).slice(2);
@@ -194,10 +201,20 @@ function updateCountdown(){
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* ✅ MOSTRAR LISTA DE PRESENTES */
+/* ✅ TROCAR ENTRE CONVITE E LISTA */
+const conviteSection = document.getElementById("conviteSection");
+const giftSection = document.getElementById("giftSection");
+const voltarBtn = document.getElementById("voltarBtn");
+
 document.getElementById("showGiftsBtn").addEventListener("click", ()=>{
-  document.getElementById("giftSection").classList.remove("hidden");
+  conviteSection.classList.add("hidden");
+  giftSection.classList.remove("hidden");
   loadGifts();
+});
+
+voltarBtn.addEventListener("click", ()=>{
+  giftSection.classList.add("hidden");
+  conviteSection.classList.remove("hidden");
 });
 
 /* ELEMENTOS */
@@ -331,4 +348,3 @@ document.getElementById("addGiftBtn").addEventListener("click", ()=>{
 
 </body>
 </html>
-
